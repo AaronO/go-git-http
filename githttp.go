@@ -35,7 +35,7 @@ func (g *GitHttp) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 func New(root string) *GitHttp {
 	return &GitHttp{
 		ProjectRoot: root,
-		GitBinPath:  "/usr/bin/git",
+		GitBinPath:  "git",
 		UploadPack:  true,
 		ReceivePack: true,
 	}
@@ -54,7 +54,7 @@ func (g *GitHttp) event(e Event) {
 	if g.EventHandler != nil {
 		g.EventHandler(e)
 	} else {
-		fmt.Printf("EVENT: %q\n", e)
+		fmt.Printf("EVENT: %+v\n", e)
 	}
 }
 
